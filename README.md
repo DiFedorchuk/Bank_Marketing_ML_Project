@@ -9,7 +9,7 @@ Built with a production-style ML pipeline, hyperparameter optimization, explaina
 Banks need to identify customers who are most likely to subscribe to a term deposit before launching large-scale outreach campaigns.
 
 The goal of this project is to build an ML solution capable of predicting subscription probability while handling a highly imbalanced target variable.
-#  Kagle dataset
+## Kagle dataset
 The data is related to direct marketing campaign direct marketing campaigns of a Portuguese banking institution. 
 The marketing campaigns were based on phone calls
 **Dataset:** https://www.kaggle.com/datasets/sahistapatel96/bankadditionalfullcsv
