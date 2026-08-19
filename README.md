@@ -1,24 +1,174 @@
-# Bank_Marketing_ML_Project
-Task: Build a ML model to predict whether a customer will open a term deposit in a bank.
+# 🚀 Bank Marketing Campaign Prediction
 
-Data Set: https://www.kaggle.com/datasets/sahistapatel96/bankadditionalfullcsv
-The data is related to direct marketing campaign direct marketing campaigns of a Portuguese banking institution.
+Machine Learning project for predicting whether a bank customer will subscribe to a term deposit.
 
-Approach:
-1. Conduct Exploratory Data Analysis and formulate hypotheses regarding the effect of individual variables on the target variable "y"
-2. We use metrics to evaluate the model: F1 and ROC_AUC
-3. Data preprocessing
-4. We will train different types of models, such as Logistic regression, kNN, Decision tree, XGBoost and compare their results
+Built with a production-style ML pipeline, hyperparameter optimization, explainable AI (SHAP), and reproducible experimentation.
 
+## 📊 Business Problem
 
-Results:
-| Model                       |   Train F1 |   Train ROC AUC |   Test F1 |   Test ROC AUC |
-|:----------------------------|-----------:|----------------:|----------:|---------------:|
-| Logistic Regression         |     0.4082 |          0.7835 |    0.4281 |         0.7939 |
-| kNN                         |     0.4993 |          0.925  |    0.3957 |         0.7333 |
-| kNN (GridSearchCV)          |     0.4627 |          0.9069 |    0.3828 |         0.7565 |
-| Decision Tree               |     0.9766 |          0.9999 |    0.3526 |         0.6372 |
-| Decision Tree (optimized)   |     0.4668 |          0.7866 |    0.4804 |         0.7948 |
-| XGBoost                     |     0.4586 |          0.804  |    0.4725 |         0.8095 |
-| XGBoost (Randomized Search) |     0.5427 |          0.8874 |    0.5118 |         0.8161 |
-| XGBoost (Hyperopt)          |     0.5385 |          0.8983 |    0.5132 |         0.815  |
+Banks need to identify customers who are most likely to subscribe to a term deposit before launching large-scale outreach campaigns.
+
+The goal of this project is to build an ML solution capable of predicting subscription probability while handling a highly imbalanced target variable.
+
+### Target Variable
+
+- `y = yes` -> Client subscribed
+- `y = no` -> Client did not subscribe
+
+## 🎯 Project Objectives
+
+- Explore customer and campaign behavior
+- Handle class imbalance correctly
+- Compare multiple ML algorithms
+- Optimize model performance using hyperparameter search
+- Explain model decisions with SHAP
+- Build a reusable production-style pipeline
+
+## 🏗 Project Architecture
+
+```
+Bank_Marketing_ML_Project/
+├── notebooks/
+│   └── EDA.ipynb
+├── src/
+│   ├── config.py
+│   ├── data.py
+│   ├── preprocessing.py
+│   ├── modeling.py
+│   ├── explainability.py
+│   └── pipeline.py
+├── scripts/
+│   └── run_experiments.py
+├── data/
+│   └── bank-additional-full.csv.zip
+├── artifacts/
+│   ├── model_results.csv
+│   ├── model_results.md
+│   └── shap_summary_bar.png
+└── README.md
+```
+
+## 🔍 Exploratory Data Analysis
+
+Key findings discovered during EDA:
+
+- Previous campaign outcomes strongly influence conversions.
+- Contact method affects subscription probability.
+- Customers contacted fewer times tend to convert more often.
+- Economic indicators contribute significantly to prediction quality.
+
+Full EDA notebook:
+
+- [notebooks/EDA.ipynb](notebooks/EDA.ipynb)
+
+## ⚙️ Modeling Approach
+
+### Tested Models
+
+- Logistic Regression
+- K-Nearest Neighbors
+- Decision Tree
+- XGBoost
+- Hyperopt-Tuned XGBoost
+
+## 🏆 Model Performance
+
+### Test Set Results
+
+| Model | F1 Score | ROC AUC |
+|---|---:|---:|
+| Logistic Regression | 0.4281 | 0.7939 |
+| kNN | 0.3957 | 0.7333 |
+| kNN (GridSearchCV) | 0.3828 | 0.7565 |
+| Decision Tree | 0.3526 | 0.6372 |
+| Decision Tree Optimized | 0.4804 | 0.7948 |
+| XGBoost | 0.4725 | 0.8095 |
+| XGBoost Random Search | 0.5118 | 0.8161 |
+| XGBoost Hyperopt | 0.5132 | 0.8150 |
+
+### Best Model
+
+**XGBoost with Hyperopt Optimization**
+
+- F1 Score: 0.5132
+- ROC AUC: 0.8150
+
+The optimized XGBoost model achieved the strongest balance between minority-class detection and ranking performance.
+
+## 🧠 Model Explainability
+
+Using SHAP, model predictions can be explained at both:
+
+- Global level (feature importance)
+- Individual prediction level
+
+Generated artifact:
+
+- `artifacts/shap_summary_bar.png`
+
+Example insights:
+
+- Campaign duration
+- Previous campaign outcome
+- Number of previous contacts
+- Employment variation rate
+
+were among the strongest drivers of prediction outcomes.
+
+## 🚀 Running the Project
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run Experiments
+
+From the project root:
+
+```bash
+python scripts/run_experiments.py --output-dir artifacts --save-shap
+```
+
+### Hyperparameter Optimization
+
+```bash
+python scripts/run_experiments.py --output-dir artifacts --save-shap --run-hyperopt
+```
+
+The script defaults to:
+
+`data/bank-additional-full.csv.zip`
+
+## 📈 Generated Outputs
+
+After execution, the pipeline automatically generates:
+
+- Trained models
+- Model leaderboard
+- Evaluation metrics
+- SHAP visualizations
+- Experiment artifacts
+
+## 🛠 Tech Stack
+
+- Python
+- Pandas
+- NumPy
+- Scikit-Learn
+- XGBoost
+- Hyperopt
+- SHAP
+- Matplotlib
+- Seaborn
+
+## 💡 What This Project Demonstrates
+
+- End-to-end Machine Learning workflow
+- Feature engineering and preprocessing
+- Model optimization
+- Explainable AI
+- Reproducible experimentation
+- Production-oriented project structure
+- Business-focused evaluation of imbalanced classification problems
